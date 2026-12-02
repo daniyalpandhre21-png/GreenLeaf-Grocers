@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GreenLeaf Grocers | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+          <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>🌿 GreenLeaf</h2>
+            <p class="store-name">Grocers Management</p>
+
+            <nav>
+                {% if session.get('role') == 'admin' %}
+                <a href="/" class="active">Dashboard</a>
+                <a href="/products">Products</a>
+                <a href="/inventory">Inventory</a>
+                <a href="/reports">Reports</a>
+                <a href="/suppliers">Suppliers</a>
+                <a href="/low-stock">Low Stock Alerts</a>
+                <a href="/expiry-alerts">Expiry Alerts</a>
+                {% endif %}
+                <a href="/sales-history">Sales</a>
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header>
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to GreenLeaf Grocers Management System</p>
+                </div>
+
+                <div class="admin">
+                    {{ session.get('username') }}
+                </div>
+            </header>
+
+            <!-- KPI Cards -->
+<section class="cards">
+
+    <div class="card">
+        <h3>Total Products</h3>
+        <h2>{{ total_products }}</h2>
+        <p>Products available</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Sales</h3>
+        <h2>{{ total_sales }}</h2>
+        <p>Total bills generated</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Revenue</h3>
+        <h2>₹{{ "%.2f"|format(total_revenue) }}</h2>
+        <p>Sales revenue</p>
+    </div>
+    <div class="card">
+        <h3>Average Bill Value</h3>
+         <h2>₹{{ "%.2f"|format(average_bill_value) }}</h2>
+         <p>Average amount per bill</p>
+    </div>
+
+    <div class="card">
+    <h3>Stock Turnover</h3>
+    <h2>{{ "%.2f"|format(stock_turnover) }}</h2>
+    <p>Units sold / Current stock</p>
+</div>
+    <div class="card">
+    <h3>Top Category Share</h3>
+    <h2>{{ "%.2f"|format(top_category_share) }}%</h2>
+    <p>Highest category revenue share</p>
+</div>
+    <div class="card">
+        <h3>Low Stock Items</h3>
+        <h2>{{ low_stock_count }}</h2>
+        <p>Items need restocking</p>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+    <label for="chartType">Select Chart Data:</label>
+
+    <select id="chartType" onchange="updateDailyChart()">
+        <option value="revenue">Revenue (₹)</option>
+        <option value="quantity">Quantity Sold</option>
+    </select>
+</div>
+
+    <div class="content-box" style="margin-bottom: 30px;">
+        <h2>Daily Revenue Trend</h2>
+        <canvas id="dailyrevenueChart"></canvas>
+    </div>
+    <div class="content-box" style="margin-bottom: 30px;">
+    <h2>Category-wise Sales</h2>
+    <canvas id="categorySalesChart"></canvas>
+</div>
+
+</section>
+            <!-- Recent Sales -->
+            <section class="content-box">
+
+                <h2>Recent Sales</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sale ID</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+    {% for sale in recent_sales %}
+    <tr>
+        <td>#{{ sale[0] }}</td>
+        <td>{{ sale[1] }}</td>
+        <td>₹{{ "%.2f"|format(sale[2]) }}</td>
+        <td>Completed</td>
+    </tr>
+
+    {% else %}
+    <tr>
+        <td colspan="4">No sales available</td>
+    </tr>
+    {% endfor %}
+
+</tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+<script>
+    const ctx = document.getElementById('dailyrevenueChart');
+
+    const revenueLabels = {{ daily_labels | tojson }};
+    const revenueValues = {{ daily_values | tojson }};
+
+    const quantityLabels = {{ quantity_labels | tojson }};
+    const quantityValues = {{ quantity_values | tojson }};
+
+    const dailyChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: revenueLabels,
+            datasets: [{
+                label: 'Daily Revenue (₹)',
+                data: revenueValues,
+                borderColor: '#21834c',
+                backgroundColor: 'rgba(33, 131, 76, 0.1)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    ticks: {
+                        maxTicksLimit: 8
+                    }
+                },
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    function updateDailyChart() {
+        const selected = document.getElementById('chartType').value;
+
+        if (selected === 'revenue') {
+            dailyChart.data.labels = revenueLabels;
+            dailyChart.data.datasets[0].data = revenueValues;
+            dailyChart.data.datasets[0].label = 'Daily Revenue (₹)';
+        } else {
+            dailyChart.data.labels = quantityLabels;
+            dailyChart.data.datasets[0].data = quantityValues;
+            dailyChart.data.datasets[0].label = 'Daily Quantity Sold';
+        }
+
+        dailyChart.update();
+    }
+</script>
+    
+<script>
+    const categoryCtx = document.getElementById('categorySalesChart');
+
+    new Chart(categoryCtx, {
+        type: 'doughnut',
+        data: {
+            labels: {{ category_labels | tojson }},
+            datasets: [{
+                label: 'Category Sales',
+                data: {{ category_values | tojson }},
+                backgroundColor: [
+                    '#21834c',
+                    '#f1c40f',
+                    '#3498db',
+                    '#e67e22',
+                    '#9b59b6',
+                    '#e74c3c'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sale Details - GreenLeaf Grocers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+    @media print {
+        button,
+        a {
+            display: none;
+        }
+
+        body {
+            background: white;
+        }
+
+        .container {
+            width: 100%;
+            box-shadow: none;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Bill Details</h1>
+
+    <h3>Sale ID: {{ sale[0] }}</h3>
+
+    <p><strong>Date:</strong> {{ sale[1] }}</p>
+    <p><strong>Time:</strong> {{ sale[2] }}</p>
+    <p><strong>Cashier:</strong> {{ sale[3] }}</p>
+
+    <hr>
+
+    <h2>Products Purchased</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item[0] }}</td>
+                <td>{{ item[1] }}</td>
+                <td>₹{{ item[2] }}</td>
+                <td>₹{{ item[3] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No products found!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3>Total Amount: ₹{{ sale[4] }}</h3>
+    <h3>Discount: ₹{{ sale[5] }}</h3>
+    <button onclick="window.print()">Print Bill</button>
+
+    <br>
+
+    <a href="/sales-history">Back to Sales History</a>
+
+</div>
+
+</body>
+</html>

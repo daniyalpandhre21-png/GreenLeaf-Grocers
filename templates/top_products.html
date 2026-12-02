@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Top Selling Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Top 10 Selling Products</h1>
+
+    <form method="GET" action="/top-products" style="margin-bottom: 25px;">
+
+    <label>Start Date:</label>
+    <input type="date" name="start_date" value="{{ start_date or '' }}">
+
+    <label>End Date:</label>
+    <input type="date" name="end_date" value="{{ end_date or '' }}">
+
+    <button type="submit">Filter</button>
+
+    <a href="/top-products">Reset</a>
+
+</form>
+
+    <table border="1">
+        <tr>
+            <th>Product Name</th>
+            <th>Total Quantity Sold</th>
+        </tr>
+
+        {% for row in top_data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="2">No sales data available</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>

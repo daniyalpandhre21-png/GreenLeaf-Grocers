@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales History - GreenLeaf Grocers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Sales History</h1>
+
+    <p>All Previous Sales Records</p>
+
+    <a href="/">Back to Dashboard</a>
+
+    <br><br>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Sale ID</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Cashier</th>
+                <th>Total Amount</th>
+                <th>Action</th>
+                <th>Discount</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for sale in sales %}
+            <tr>
+                <td>{{ sale[0] }}</td>
+                <td>{{ sale[1] }}</td>
+                <td>{{ sale[2] }}</td>
+                <td>{{ sale[3] }}</td>
+                <td>₹{{ sale[4] }}</td>
+                <td>₹{{ sale[5] }}</td>
+                <td>
+                    <a href="/sale-details/{{ sale[0] }}">View Details</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">No sales records found!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

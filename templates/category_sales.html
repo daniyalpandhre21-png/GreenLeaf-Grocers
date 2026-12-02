@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Category Sales Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Category-wise Sales Report</h1>
+
+    <form method="GET" action="/category-sales" style="margin-bottom: 25px;">
+
+    <label>Start Date:</label>
+    <input type="date" name="start_date" value="{{ start_date or '' }}">
+
+    <label>End Date:</label>
+    <input type="date" name="end_date" value="{{ end_date or '' }}">
+
+    <button type="submit">Filter</button>
+
+    <a href="/category-sales">Reset</a>
+
+</form>
+
+
+    <table border="1">
+        <tr>
+            <th>Category</th>
+            <th>Total Sales (₹)</th>
+        </tr>
+
+        {% for row in category_data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>₹{{ "%.2f"|format(row[1] or 0) }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="2">No sales data available</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slow Moving Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Slow-Moving Products Report</h1>
+
+
+    <table border="1">
+        <tr>
+            <th>Product Name</th>
+            <th>Current Stock</th>
+            <th>Total Sold</th>
+        </tr>
+
+        {% for row in slow_data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No products available</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>

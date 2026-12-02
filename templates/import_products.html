@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Import Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Import Products from CSV</h1>
+
+    <form action="/import-products" method="POST" enctype="multipart/form-data">
+
+        <label>Select CSV File:</label>
+        <input type="file" name="file" accept=".csv" required>
+
+        <button type="submit">Import Products</button>
+
+    </form>
+
+    <br>
+
+    <a href="/products">Back to Products</a>
+
+</body>
+</html>

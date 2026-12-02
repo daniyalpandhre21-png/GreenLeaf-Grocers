@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Suppliers - GreenLeaf Grocers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Supplier Management</h1>
+
+    <a href="/">Back to Dashboard</a>
+    <h2>Add New Supplier</h2>
+
+<form method="POST" action="/add-supplier">
+
+    <label>Supplier Name:</label>
+    <input
+        type="text"
+        name="name"
+        placeholder="Enter supplier name"
+        required
+    >
+
+    <br><br>
+
+    <label>Phone:</label>
+    <input
+        type="text"
+        name="phone"
+        placeholder="Enter phone number"
+    >
+
+    <br><br>
+
+    <label>Email:</label>
+    <input
+        type="email"
+        name="email"
+        placeholder="Enter email address"
+    >
+
+    <br><br>
+
+    <button type="submit">Add Supplier</button>
+
+</form>
+
+    <h2>All Suppliers</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Supplier ID</th>
+                <th>Supplier Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for supplier in suppliers %}
+            <tr>
+                <td>{{ supplier[0] }}</td>
+                <td>{{ supplier[1] }}</td>
+                <td>{{ supplier[2] }}</td>
+                <td>{{ supplier[3] }}</td>
+                <td>
+                    <a href="/edit-supplier/{{ supplier[0] }}">Edit</a>
+                </td>
+                <form method="POST"
+      action="/delete-supplier/{{ supplier[0] }}"
+      onsubmit="return confirm('Are you sure you want to delete this supplier?');">
+
+    <button type="submit">Delete</button>
+
+</form>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No suppliers found!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

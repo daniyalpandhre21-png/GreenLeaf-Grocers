@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Supplier - GreenLeaf Grocers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Edit Supplier</h1>
+
+    <form method="POST">
+
+        <label>Supplier Name:</label>
+        <input
+            type="text"
+            name="name"
+            value="{{ supplier[1] }}"
+            required
+        >
+
+        <br><br>
+
+        <label>Phone:</label>
+        <input
+            type="text"
+            name="phone"
+            value="{{ supplier[2] or '' }}"
+        >
+
+        <br><br>
+
+        <label>Email:</label>
+        <input
+            type="email"
+            name="email"
+            value="{{ supplier[3] or '' }}"
+        >
+
+        <br><br>
+
+        <button type="submit">Update Supplier</button>
+
+    </form>
+
+    <br>
+
+    <a href="/suppliers">Back to Suppliers</a>
+
+</div>
+
+</body>
+</html>

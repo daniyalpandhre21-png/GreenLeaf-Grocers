@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics & Reports</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Analytics & Reports</h1>
+    <p>View your store's sales performance and business insights.</p>
+
+    <div class="reports-container">
+
+        <div class="report-card">
+            <h2>Daily Revenue</h2>
+            <p>View total sales revenue for each day.</p>
+            <a href="/daily-revenue">View Report</a>
+        </div>
+
+        <div class="report-card">
+            <h2>Monthly Revenue</h2>
+            <p>Analyse month-wise sales revenue.</p>
+            <a href="/monthly-revenue">View Report</a>
+        </div>
+
+        <div class="report-card">
+            <h2>Top-Selling Products</h2>
+            <p>Find your best-selling products.</p>
+            <a href="/top-products">View Report</a>
+        </div>
+
+        <div class="report-card">
+            <h2>Category-wise Sales</h2>
+            <p>Compare sales across product categories.</p>
+            <a href="/category-sales">View Report</a>
+        </div>
+
+        <div class="report-card">
+            <h2>Slow-Moving Products</h2>
+            <p>Identify products with fewer sales.</p>
+            <a href="/slow-moving">View Report</a>
+        </div>
+
+    </div>
+
+    <br>
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>

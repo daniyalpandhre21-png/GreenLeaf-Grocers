@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Revenue Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Monthly Revenue Report</h1>
+
+    <form method="GET" action="/monthly-revenue" style="margin-bottom: 25px;">
+
+    <label>Start Date:</label>
+    <input type="date" name="start_date" value="{{ start_date or '' }}">
+
+    <label>End Date:</label>
+    <input type="date" name="end_date" value="{{ end_date or '' }}">
+
+    <button type="submit">Filter</button>
+
+    <a href="/monthly-revenue">Reset</a>
+
+</form>
+
+    <table border="1">
+        <tr>
+            <th>Month</th>
+            <th>Total Revenue (₹)</th>
+        </tr>
+
+        {% for row in monthly_data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>₹{{ "%.2f"|format(row[1]) }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="2">No sales data available</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>

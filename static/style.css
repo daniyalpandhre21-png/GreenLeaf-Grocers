@@ -1,0 +1,218 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f3;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 240px;
+    background-color: #174d32;
+    color: white;
+    padding: 25px 20px;
+}
+
+.sidebar h2 {
+    font-size: 24px;
+}
+
+.store-name {
+    color: #c8dfce;
+    margin-top: 8px;
+    margin-bottom: 35px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background-color: #2e7950;
+}
+
+/* Main Content */
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #174d32;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #777;
+}
+
+.admin {
+    background-color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+/* Dashboard Cards */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.card h2 {
+    color: #21834c;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #888;
+    font-size: 13px;
+}
+
+/* Recent Sales */
+
+.content-box {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.content-box h2 {
+    color: #174d32;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    color: #555;
+    background-color: #f4f7f3;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 150px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Login Page */
+
+.login-container {
+    width: 380px;
+    margin: 100px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+}
+
+.login-container h1 {
+    color: #174d32;
+    margin: 0 0 20px;
+    font-size: 25px;
+}
+
+.login-container h2 {
+    margin-bottom: 25px;
+}
+
+.login-container label {
+    display: block;
+    text-align: left;
+    margin: 15px 0 8px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    background: #21834c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.error {
+    color: red;
+    margin-bottom: 15px;
+}
+
+/* Dashboard Revenue Chart */
+
+.content-box canvas {
+    width: 100% !important;
+    max-height: 350px;
+}
