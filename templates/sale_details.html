@@ -1,75 +1,330 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sale Details - GreenLeaf Grocers</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-<style>
-    @media print {
-        button,
-        a {
-            display: none;
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            background: white;
+            font-family: 'Inter', sans-serif;
+            background: #f0fdf4;
+            margin: 0;
+            padding: 35px 20px;
+            color: #1f2937;
         }
 
         .container {
-            width: 100%;
-            box-shadow: none;
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
         }
-    }
-</style>
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #dcfce7;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #166534;
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .brand {
+            color: #15803d;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        .sale-id {
+            background: #dcfce7;
+            color: #166534;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .detail-card {
+            background: #f0fdf4;
+            padding: 17px;
+            border-radius: 10px;
+            border: 1px solid #dcfce7;
+        }
+
+        .detail-card p {
+            margin: 0 0 8px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .detail-card h3 {
+            margin: 0;
+            color: #166534;
+            font-size: 16px;
+        }
+
+        .section-title {
+            color: #166534;
+            font-size: 19px;
+            margin-bottom: 16px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th {
+            background: #166534;
+            color: white;
+            padding: 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #f0fdf4;
+        }
+
+        .summary {
+            max-width: 350px;
+            margin: 25px 0 0 auto;
+            background: #f0fdf4;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 13px;
+            font-size: 14px;
+        }
+
+        .discount {
+            color: #15803d;
+            font-weight: 600;
+        }
+
+        .total {
+            border-top: 1px solid #bbf7d0;
+            padding-top: 15px;
+            margin-top: 10px;
+            font-size: 19px;
+            font-weight: 800;
+            color: #166534;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .print-btn {
+            background: #15803d;
+            color: white;
+        }
+
+        .back-btn {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%;
+                box-shadow: none;
+                padding: 15px;
+            }
+
+            .actions {
+                display: none;
+            }
+
+            table {
+                min-width: 100%;
+            }
+
+            th {
+                background: #e5e7eb !important;
+                color: #111827 !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <div class="container">
 
-    <h1>Bill Details</h1>
+    <div class="header">
+        <div>
+            <h1>Bill Details</h1>
+            <div class="brand">GREENLEAF GROCERS</div>
+        </div>
 
-    <h3>Sale ID: {{ sale[0] }}</h3>
+        <div class="sale-id">
+            Sale ID: {{ sale[0] }}
+        </div>
+    </div>
 
-    <p><strong>Date:</strong> {{ sale[1] }}</p>
-    <p><strong>Time:</strong> {{ sale[2] }}</p>
-    <p><strong>Cashier:</strong> {{ sale[3] }}</p>
+    <div class="details-grid">
 
-    <hr>
+        <div class="detail-card">
+            <p>Sale Date</p>
+            <h3>{{ sale[1] }}</h3>
+        </div>
 
-    <h2>Products Purchased</h2>
+        <div class="detail-card">
+            <p>Sale Time</p>
+            <h3>{{ sale[2] }}</h3>
+        </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Product Name</th>
-                <th>Quantity</th>
-                <th>Price</th>
-                <th>Subtotal</th>
-            </tr>
-        </thead>
+        <div class="detail-card">
+            <p>Cashier</p>
+            <h3>{{ sale[3] }}</h3>
+        </div>
 
-        <tbody>
-            {% for item in items %}
-            <tr>
-                <td>{{ item[0] }}</td>
-                <td>{{ item[1] }}</td>
-                <td>₹{{ item[2] }}</td>
-                <td>₹{{ item[3] }}</td>
-            </tr>
-            {% else %}
-            <tr>
-                <td colspan="4">No products found!</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    </div>
 
-    <h3>Total Amount: ₹{{ sale[4] }}</h3>
-    <h3>Discount: ₹{{ sale[5] }}</h3>
-    <button onclick="window.print()">Print Bill</button>
+    <h2 class="section-title">Products Purchased</h2>
 
-    <br>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
 
-    <a href="/sales-history">Back to Sales History</a>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item[0] }}</td>
+                    <td>{{ item[1] }}</td>
+                    <td>₹{{ item[2] }}</td>
+                    <td>₹{{ item[3] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="text-align:center;">
+                        No products found!
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="summary">
+
+        <div class="summary-row">
+            <span>Discount</span>
+            <span class="discount">- ₹{{ sale[5] }}</span>
+        </div>
+
+        <div class="summary-row total">
+            <span>Total Amount</span>
+            <span>₹{{ sale[4] }}</span>
+        </div>
+
+    </div>
+
+    <div class="actions">
+        <button class="btn print-btn" onclick="window.print()">
+            Print Bill
+        </button>
+
+        <a href="/sales-history" class="btn back-btn">
+            Back to Sales History
+        </a>
+    </div>
 
 </div>
 

@@ -1,36 +1,205 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Slow Moving Products</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Slow Moving Products - GreenLeaf Grocers</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0fdf4;
+            margin: 0;
+            padding: 30px 20px;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #166534;
+            font-size: 26px;
+            margin: 0 0 8px;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #166534;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            background: #14532d;
+        }
+
+        .info-card {
+            background: #f0fdf4;
+            border: 1px solid #dcfce7;
+            border-radius: 10px;
+            padding: 17px;
+            margin-bottom: 25px;
+            color: #166534;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th {
+            background: #166534;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #f0fdf4;
+        }
+
+        .product-name {
+            color: #166534;
+            font-weight: 600;
+        }
+
+        .stock {
+            color: #374151;
+            font-weight: 600;
+        }
+
+        .sold {
+            color: #15803d;
+            font-weight: 700;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Slow-Moving Products Report</h1>
+<div class="container">
 
+    <div class="header">
+        <div>
+            <h1>Slow-Moving Products Report</h1>
+            <p>Products with comparatively lower sales activity</p>
+        </div>
 
-    <table border="1">
-        <tr>
-            <th>Product Name</th>
-            <th>Current Stock</th>
-            <th>Total Sold</th>
-        </tr>
+        <a href="/" class="back-btn">
+            Back to Dashboard
+        </a>
+    </div>
 
-        {% for row in slow_data %}
-        <tr>
-            <td>{{ row[0] }}</td>
-            <td>{{ row[1] }}</td>
-            <td>{{ row[2] }}</td>
-        </tr>
-        {% else %}
-        <tr>
-            <td colspan="3">No products available</td>
-        </tr>
-        {% endfor %}
-    </table>
+    <div class="info-card">
+        <strong>Report Information:</strong>
+        This report helps identify products with lower sales so that
+        inventory and purchasing decisions can be reviewed.
+    </div>
 
-    <br>
-    <a href="/">Back to Dashboard</a>
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Current Stock</th>
+                    <th>Total Sold</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in slow_data %}
+                <tr>
+                    <td class="product-name">{{ row[0] }}</td>
+                    <td class="stock">{{ row[1] }}</td>
+                    <td class="sold">{{ row[2] }}</td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="3" class="empty-message">
+                        No products available
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
 
 </body>
 </html>

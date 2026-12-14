@@ -1,73 +1,416 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Billing - GreenLeaf Grocers</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Billing | GreenLeaf Grocers</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7f5;
+            color: #1f2937;
+            min-height: 100vh;
+        }
+
+        .billing-page {
+            max-width: 1050px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #dcfce7;
+            border-radius: 14px;
+            font-size: 25px;
+        }
+
+        .brand h2 {
+            color: #14532d;
+            font-size: 20px;
+        }
+
+        .brand p {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: white;
+            color: #166534;
+            padding: 11px 18px;
+            border-radius: 9px;
+            border: 1px solid #dce8df;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #166534;
+            color: white;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 30px;
+            color: #172b21;
+            margin-bottom: 9px;
+            font-weight: 800;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .billing-card {
+            background: white;
+            padding: 30px;
+            border-radius: 17px;
+            border: 1px solid #e5ece7;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e5ece7;
+        }
+
+        .card-heading span {
+            font-size: 25px;
+        }
+
+        .card-heading h2 {
+            font-size: 19px;
+            color: #1e293b;
+        }
+
+        .card-heading p {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .product-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 16px;
+            align-items: end;
+            background: #f8faf9;
+            border: 1px solid #e5ece7;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #d7e2da;
+            border-radius: 8px;
+            background: white;
+            color: #334155;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: #22a35a;
+            box-shadow: 0 0 0 3px rgba(34,163,90,0.10);
+        }
+
+        .remove-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .remove-btn:hover {
+            background: #fecaca;
+        }
+
+        .add-btn {
+            background: #ecfdf3;
+            color: #15803d;
+            border: 1px dashed #86c99c;
+            padding: 13px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            margin-top: 5px;
+            transition: 0.2s;
+        }
+
+        .add-btn:hover {
+            background: #dcfce7;
+        }
+
+        .discount-section {
+            margin-top: 28px;
+            padding: 22px;
+            background: #f8faf9;
+            border-radius: 12px;
+            border: 1px solid #e5ece7;
+            max-width: 350px;
+        }
+
+        .discount-section label {
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .discount-section small {
+            display: block;
+            color: #64748b;
+            margin-top: 8px;
+            font-size: 11px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: #15803d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #166534;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+            .billing-page {
+                padding: 25px 15px;
+            }
+
+            .billing-card {
+                padding: 20px 15px;
+            }
+
+            .product-row {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .discount-section {
+                max-width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<div class="container">
+<div class="billing-page">
 
-    <h1>GreenLeaf Grocers - Billing</h1>
+    <div class="top-bar">
 
-    <a href="/">Back to Dashboard</a>
+        <div class="brand">
+            <div class="brand-icon">🌿</div>
 
-    <h2>Create New Bill</h2>
+            <div>
+                <h2>GreenLeaf Grocers</h2>
+                <p>Inventory & Sales Management</p>
+            </div>
+        </div>
 
-    <form method="POST" action="/billing">
+        <a href="/" class="back-btn">
+            ← Back to Dashboard
+        </a>
 
-        <div id="product-container">
+    </div>
 
-            <div class="product-row">
+    <div class="page-heading">
 
-                <label>Select Product:</label>
+        <h1>Billing & Checkout</h1>
 
-                <select name="product_id[]" required>
-                    <option value="">Choose Product</option>
+        <p>
+            Create customer bills, add multiple products
+            and apply discounts easily.
+        </p>
 
-                    {% for product in products %}
-                    <option value="{{ product[0] }}">
-                        {{ product[1] }} - ₹{{ product[2] }}
-                        (Stock: {{ product[3] }})
-                    </option>
-                    {% endfor %}
+    </div>
 
-                </select>
+    <div class="billing-card">
 
-                <label>Quantity:</label>
+        <div class="card-heading">
+            <span>🧾</span>
 
-                <input
-                    type="number"
-                    name="quantity[]"
-                    min="1"
-                    required
-                >
+            <div>
+                <h2>Create New Bill</h2>
+                <p>Add products and enter their quantities.</p>
+            </div>
+        </div>
+
+        <form method="POST" action="/billing">
+
+            <div id="product-container">
+
+                <div class="product-row">
+
+                    <div class="form-group">
+
+                        <label>Select Product</label>
+
+                        <select name="product_id[]" required>
+
+                            <option value="">Choose Product</option>
+
+                            {% for product in products %}
+                            <option value="{{ product[0] }}">
+                                {{ product[1] }} - ₹{{ product[2] }}
+                                (Stock: {{ product[3] }})
+                            </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Quantity</label>
+
+                        <input
+                            type="number"
+                            name="quantity[]"
+                            min="1"
+                            placeholder="Enter quantity"
+                            required
+                        >
+
+                    </div>
+
+                    <div></div>
+
+                </div>
 
             </div>
 
-        </div>
+            <button type="button"
+                    class="add-btn"
+                    onclick="addProduct()">
+                + Add Another Product
+            </button>
 
-        <br>
+            <div class="discount-section">
 
-        <button type="button" onclick="addProduct()">
-            + Add Another Product
-        </button>
+                <label>Discount Percentage (%)</label>
 
-        <br><br>
-        <label>Discount (%):</label>
+                <input
+                    type="number"
+                    name="discount_percentage"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    value="0"
+                >
 
-<input
-    type="number"
-    name="discount_percentage"
-    min="0"
-    max="100"
-    step="0.01"
-    value="0"
->
+                <small>
+                    Enter discount percentage for this bill.
+                </small>
 
-        <button type="submit">Generate Bill</button>
+            </div>
 
-    </form>
+            <button type="submit" class="submit-btn">
+                Generate Bill →
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="footer">
+        © 2026 GreenLeaf Grocers | Billing Management System
+    </div>
 
 </div>
 
@@ -83,6 +426,18 @@ function addProduct() {
 
     newRow.querySelector("select").value = "";
     newRow.querySelector("input").value = "";
+
+    const removeButton = document.createElement("button");
+
+    removeButton.type = "button";
+    removeButton.className = "remove-btn";
+    removeButton.textContent = "Remove";
+
+    removeButton.onclick = function() {
+        newRow.remove();
+    };
+
+    newRow.querySelector("div:last-child").appendChild(removeButton);
 
     container.appendChild(newRow);
 

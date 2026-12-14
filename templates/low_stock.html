@@ -1,46 +1,198 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Low Stock Alert - GreenLeaf Grocers</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Low Stock Alert | GreenLeaf Grocers</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            background: #f4f7f4;
+            font-family: 'Inter', sans-serif;
+            color: #1f2937;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .page-header h1 {
+            margin: 0 0 8px;
+            color: #166534;
+            font-size: 28px;
+            font-weight: 800;
+        }
+        .page-header p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        .back-btn {
+            display: inline-block;
+            background: #15803d;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .back-btn:hover {
+            background: #166534;
+        }
+        .warning-card {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .table-card {
+            background: #ffffff;
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid #e5eee6;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        .table-title {
+            color: #166534;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 18px;
+        }
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+        th {
+            background: #f0fdf4;
+            color: #166534;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+            border-bottom: 1px solid #dcfce7;
+        }
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+            color: #374151;
+        }
+        tbody tr:hover {
+            background: #f9fdf9;
+        }
+        .stock-badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .reorder-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .empty-message {
+            text-align: center;
+            padding: 35px;
+            color: #15803d;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            .container {
+                margin: 15px auto;
+                padding: 12px;
+            }
+            .page-header h1 {
+                font-size: 23px;
+            }
+            .table-card {
+                padding: 15px;
+            }
+        }
+    </style>
 </head>
 <body>
-
     <div class="container">
-        <h1>Low Stock Alert</h1>
-
-        <p>Products that need restocking</p>
-
-        <a href="/">Back to Dashboard</a>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Product ID</th>
-                    <th>Product Name</th>
-                    <th>Category</th>
-                    <th>Available Stock</th>
-                    <th>Reorder Level</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                {% for product in products %}
-                <tr>
-                    <td>{{ product[0] }}</td>
-                    <td>{{ product[1] }}</td>
-                    <td>{{ product[2] }}</td>
-                    <td>{{ product[3] }}</td>
-                    <td>{{ product[4] }}</td>
-                </tr>
-                {% else %}
-                <tr>
-                    <td colspan="5">No low stock products found!</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div class="page-header">
+            <div>
+                <h1>Low Stock Alert</h1>
+                <p>Products that need restocking.</p>
+            </div>
+            <a href="/" class="back-btn">Back to Dashboard</a>
+        </div>
+        <div class="warning-card">
+            <strong>Restocking Required:</strong>
+            These products have reached or fallen below their
+            reorder level. Consider replenishing their stock.
+        </div>
+        <div class="table-card">
+            <h2 class="table-title">Low Stock Products</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Available Stock</th>
+                        <th>Reorder Level</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>#{{ product[0] }}</td>
+                        <td><strong>{{ product[1] }}</strong></td>
+                        <td>{{ product[2] }}</td>
+                        <td>
+                            <span class="stock-badge">
+                                {{ product[3] }} units
+                            </span>
+                        </td>
+                        <td>
+                            <span class="reorder-badge">
+                                {{ product[4] }} units
+                            </span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            No low stock products found!
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
-
 </body>
 </html>

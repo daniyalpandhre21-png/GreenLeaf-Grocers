@@ -3,50 +3,363 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analytics & Reports</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>Analytics & Reports | GreenLeaf Grocers</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7f5;
+            color: #1f2937;
+            min-height: 100vh;
+        }
+
+        .reports-page {
+            max-width: 1250px;
+            margin: auto;
+            padding: 40px 30px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            background: #dcfce7;
+            color: #15803d;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 25px;
+        }
+
+        .brand h2 {
+            font-size: 20px;
+            color: #14532d;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: white;
+            color: #166534;
+            padding: 11px 18px;
+            border-radius: 9px;
+            border: 1px solid #dce8df;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #166534;
+            color: white;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #172b21;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #334155;
+        }
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .report-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #e5ece7;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            min-height: 225px;
+        }
+
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            border-color: #86c99c;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .green {
+            background: #dcfce7;
+        }
+
+        .blue {
+            background: #dbeafe;
+        }
+
+        .purple {
+            background: #ede9fe;
+        }
+
+        .orange {
+            background: #ffedd5;
+        }
+
+        .pink {
+            background: #fce7f3;
+        }
+
+        .report-card h3 {
+            font-size: 16px;
+            color: #1e293b;
+            margin-bottom: 9px;
+        }
+
+        .report-card p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .view-link {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+            color: #15803d;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .view-link:hover {
+            color: #14532d;
+            gap: 12px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 900px) {
+            .reports-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .reports-page {
+                padding: 25px 16px;
+            }
+
+            .reports-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .report-card {
+                min-height: 205px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Analytics & Reports</h1>
-    <p>View your store's sales performance and business insights.</p>
+<div class="reports-page">
 
-    <div class="reports-container">
+    <div class="top-bar">
+
+        <div class="brand">
+            <div class="brand-icon">🌿</div>
+
+            <div>
+                <h2>GreenLeaf Grocers</h2>
+                <p>Inventory & Sales Management</p>
+            </div>
+        </div>
+
+        <a href="/" class="back-btn">← Back to Dashboard</a>
+
+    </div>
+
+    <div class="page-heading">
+
+        <h1>Analytics & Reports</h1>
+
+        <p>
+            Track your store performance, analyse sales trends
+            and make better business decisions.
+        </p>
+
+    </div>
+
+    <h3 class="section-title">Sales & Business Insights</h3>
+
+    <div class="reports-grid">
 
         <div class="report-card">
-            <h2>Daily Revenue</h2>
-            <p>View total sales revenue for each day.</p>
-            <a href="/daily-revenue">View Report</a>
+
+            <div class="card-icon green">📅</div>
+
+            <h3>Daily Revenue</h3>
+
+            <p>
+                Monitor daily sales revenue and track
+                your store's daily performance.
+            </p>
+
+            <a href="/daily-revenue" class="view-link">
+                View Report →
+            </a>
+
         </div>
 
         <div class="report-card">
-            <h2>Monthly Revenue</h2>
-            <p>Analyse month-wise sales revenue.</p>
-            <a href="/monthly-revenue">View Report</a>
+
+            <div class="card-icon blue">📊</div>
+
+            <h3>Monthly Revenue</h3>
+
+            <p>
+                Analyse month-wise revenue and
+                understand your business growth.
+            </p>
+
+            <a href="/monthly-revenue" class="view-link">
+                View Report →
+            </a>
+
         </div>
 
         <div class="report-card">
-            <h2>Top-Selling Products</h2>
-            <p>Find your best-selling products.</p>
-            <a href="/top-products">View Report</a>
+
+            <div class="card-icon purple">🏆</div>
+
+            <h3>Top-Selling Products</h3>
+
+            <p>
+                Discover your best-selling products
+                based on sales quantity.
+            </p>
+
+            <a href="/top-products" class="view-link">
+                View Report →
+            </a>
+
         </div>
 
         <div class="report-card">
-            <h2>Category-wise Sales</h2>
-            <p>Compare sales across product categories.</p>
-            <a href="/category-sales">View Report</a>
+
+            <div class="card-icon orange">📦</div>
+
+            <h3>Category-wise Sales</h3>
+
+            <p>
+                Compare product categories and
+                identify your highest-performing categories.
+            </p>
+
+            <a href="/category-sales" class="view-link">
+                View Report →
+            </a>
+
         </div>
 
         <div class="report-card">
-            <h2>Slow-Moving Products</h2>
-            <p>Identify products with fewer sales.</p>
-            <a href="/slow-moving">View Report</a>
+
+            <div class="card-icon pink">📉</div>
+
+            <h3>Slow-Moving Products</h3>
+
+            <p>
+                Identify products with fewer sales
+                and monitor inventory performance.
+            </p>
+
+            <a href="/slow-moving" class="view-link">
+                View Report →
+            </a>
+
         </div>
 
     </div>
 
-    <br>
-    <a href="/">Back to Dashboard</a>
+    <div class="footer">
+        © 2026 GreenLeaf Grocers | Analytics Dashboard
+    </div>
+
+</div>
 
 </body>
 </html>

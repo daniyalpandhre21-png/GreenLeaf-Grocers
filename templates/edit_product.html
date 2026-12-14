@@ -2,56 +2,174 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Edit Product</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product | GreenLeaf Grocers</title>
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            background: #f4f7f4;
+            font-family: 'Inter', sans-serif;
+            color: #1f2937;
+        }
+        .main-content {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .form-card {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid #e5eee6;
+        }
+        .page-header {
+            margin-bottom: 28px;
+        }
+        .page-header h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+            font-weight: 800;
+            color: #166534;
+        }
+        .page-header p {
+            color: #6b7280;
+            font-size: 14px;
+            margin: 0;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: 0.2s;
+        }
+        input:focus {
+            border-color: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22,163,74,0.12);
+        }
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+        .update-btn {
+            background: #15803d;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .update-btn:hover {
+            background: #166534;
+        }
+        .back-btn {
+            background: #f3f4f6;
+            color: #374151;
+            padding: 13px 22px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            background: #e5e7eb;
+        }
+        @media (max-width: 600px) {
+            .main-content {
+                margin: 15px auto;
+                padding: 12px;
+            }
+            .form-card {
+                padding: 22px;
+            }
+            .page-header h1 {
+                font-size: 23px;
+            }
+            .button-group a,
+            .button-group button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
-
 <body>
-
     <div class="main-content">
-
-        <h1>Edit Product</h1>
-
-        <form method="POST">
-
-            <label>Product Name</label>
-            <input type="text" name="name"
-                   value="{{ product[1] }}" required>
-
-            <label>Category</label>
-            <input type="text" name="category"
-                   value="{{ product[2] }}" required>
-
-            <label>Unit Price</label>
-            <input type="number" name="price"
-                   value="{{ product[3] }}"
-                   min="0" step="0.01" required>
-
-            <label>Stock Quantity</label>
-            <input type="number" name="stock"
-                   value="{{ product[4] }}"
-                   min="0" required>
-
-            <label>Reorder Level</label>
-            <input type="number" name="reorder_level"
-                   value="{{ product[5] }}"
-                   min="0" required>
-
-            <label>Expiry Date</label>
-            <input type="date" name="expiry_date"
-                   value="{{ product[6] or '' }}">
-
-            <button type="submit">Update Product</button>
-
-        </form>
-
-        <br>
-
-        <a href="/products">Back to Products</a>
-
+        <div class="form-card">
+            <div class="page-header">
+                <h1>Edit Product</h1>
+                <p>Update product information and inventory details.</p>
+            </div>
+            <form method="POST">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" name="name"
+                           value="{{ product[1] }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" name="category"
+                           value="{{ product[2] }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Unit Price (₹)</label>
+                    <input type="number" name="price"
+                           value="{{ product[3] }}"
+                           min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Stock Quantity</label>
+                    <input type="number" name="stock"
+                           value="{{ product[4] }}"
+                           min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Reorder Level</label>
+                    <input type="number" name="reorder_level"
+                           value="{{ product[5] }}"
+                           min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Expiry Date</label>
+                    <input type="date" name="expiry_date"
+                           value="{{ product[6] or '' }}">
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="update-btn">
+                        Update Product
+                    </button>
+                    <a href="/products" class="back-btn">
+                        Back to Products
+                    </a>
+                </div>
+            </form>
+        </div>
     </div>
-
 </body>
 </html>

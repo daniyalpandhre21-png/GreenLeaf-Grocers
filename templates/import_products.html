@@ -1,25 +1,181 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Import Products</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Products | GreenLeaf Grocers</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            background: #f4f7f4;
+            font-family: 'Inter', sans-serif;
+            color: #1f2937;
+        }
+        .container {
+            max-width: 700px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+        .import-card {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 16px;
+            border: 1px solid #e5eee6;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .page-header {
+            margin-bottom: 25px;
+        }
+        .page-header h1 {
+            margin: 0 0 8px;
+            color: #166534;
+            font-size: 27px;
+            font-weight: 800;
+        }
+        .page-header p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .upload-area {
+            border: 2px dashed #86efac;
+            background: #f0fdf4;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 22px;
+        }
+        .upload-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+        .upload-area label {
+            display: block;
+            color: #166534;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+            padding: 10px;
+            background: white;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+        .note {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .import-btn {
+            background: #15803d;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .import-btn:hover {
+            background: #166534;
+        }
+        .back-btn {
+            display: inline-block;
+            background: #f3f4f6;
+            color: #374151;
+            padding: 13px 22px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            background: #e5e7eb;
+        }
+        @media (max-width: 600px) {
+            .container {
+                margin: 15px auto;
+                padding: 12px;
+            }
+            .import-card {
+                padding: 22px;
+            }
+            .page-header h1 {
+                font-size: 23px;
+            }
+            .button-group button,
+            .button-group a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 <body>
-
-    <h1>Import Products from CSV</h1>
-
-    <form action="/import-products" method="POST" enctype="multipart/form-data">
-
-        <label>Select CSV File:</label>
-        <input type="file" name="file" accept=".csv" required>
-
-        <button type="submit">Import Products</button>
-
-    </form>
-
-    <br>
-
-    <a href="/products">Back to Products</a>
-
+    <div class="container">
+        <div class="import-card">
+            <div class="page-header">
+                <h1>Import Products from CSV</h1>
+                <p>
+                    Upload a CSV file to add product records
+                    to your GreenLeaf Grocers inventory.
+                </p>
+            </div>
+            <form action="/import-products"
+                  method="POST"
+                  enctype="multipart/form-data">
+                <div class="upload-area">
+                    <div class="upload-icon">📁</div>
+                    <label for="file">Select CSV File</label>
+                    <input
+                        type="file"
+                        id="file"
+                        name="file"
+                        accept=".csv"
+                        required
+                    >
+                </div>
+                <div class="note">
+                    <strong>Important:</strong>
+                    Please select a valid CSV file with the
+                    required product columns. Check your CSV
+                    format before importing.
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="import-btn">
+                        Import Products
+                    </button>
+                    <a href="/products" class="back-btn">
+                        Back to Products
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
 </body>
 </html>
